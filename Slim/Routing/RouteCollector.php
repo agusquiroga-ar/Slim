@@ -123,11 +123,17 @@ class RouteCollector implements RouteCollectorInterface
         return $this;
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function getCacheFile(): ?string
     {
         return $this->cacheFile;
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function setCacheFile(string $cacheFile): RouteCollectorInterface
     {
         if (file_exists($cacheFile) && !is_readable($cacheFile)) {
@@ -146,6 +152,9 @@ class RouteCollector implements RouteCollectorInterface
         return $this;
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function getBasePath(): string
     {
         return $this->basePath;
@@ -169,6 +178,9 @@ class RouteCollector implements RouteCollectorInterface
         return $this->routes;
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function removeNamedRoute(string $name): RouteCollectorInterface
     {
         $route = $this->getNamedRoute($name);
@@ -178,6 +190,9 @@ class RouteCollector implements RouteCollectorInterface
         return $this;
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function getNamedRoute(string $name): RouteInterface
     {
         if (isset($this->routesByName[$name])) {
@@ -199,6 +214,9 @@ class RouteCollector implements RouteCollectorInterface
         throw new RuntimeException('Named route does not exist for name: ' . $name);
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function lookupRoute(string $identifier): RouteInterface
     {
         if (!isset($this->routes[$identifier])) {
@@ -207,6 +225,9 @@ class RouteCollector implements RouteCollectorInterface
         return $this->routes[$identifier];
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function group(string $pattern, $callable): RouteGroupInterface
     {
         $routeGroup = $this->createGroup($pattern, $callable);
@@ -242,6 +263,9 @@ class RouteCollector implements RouteCollectorInterface
         );
     }
 
+    /**
+     * {@inheritdoc}
+     */
     public function map(array $methods, string $pattern, $handler): RouteInterface
     {
         $route = $this->createRoute($methods, $pattern, $handler);
