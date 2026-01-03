@@ -145,42 +145,27 @@ class Route implements RouteInterface, RequestHandlerInterface
         return $this->callableResolver;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getInvocationStrategy(): InvocationStrategyInterface
     {
         return $this->invocationStrategy;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function setInvocationStrategy(InvocationStrategyInterface $invocationStrategy): RouteInterface
     {
         $this->invocationStrategy = $invocationStrategy;
         return $this;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getMethods(): array
     {
         return $this->methods;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getPattern(): string
     {
         return $this->pattern;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function setPattern(string $pattern): RouteInterface
     {
         $this->pattern = $pattern;
@@ -204,34 +189,22 @@ class Route implements RouteInterface, RequestHandlerInterface
         return $this;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getName(): ?string
     {
         return $this->name;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function setName(string $name): RouteInterface
     {
         $this->name = $name;
         return $this;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getIdentifier(): string
     {
         return $this->identifier;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getArgument(string $name, ?string $default = null): ?string
     {
         if (array_key_exists($name, $this->arguments)) {
@@ -240,17 +213,11 @@ class Route implements RouteInterface, RequestHandlerInterface
         return $default;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getArguments(): array
     {
         return $this->arguments;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function setArguments(array $arguments, bool $includeInSavedArguments = true): RouteInterface
     {
         if ($includeInSavedArguments) {
@@ -278,27 +245,18 @@ class Route implements RouteInterface, RequestHandlerInterface
         return $this;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function addMiddleware(MiddlewareInterface $middleware): RouteInterface
     {
         $this->middlewareDispatcher->addMiddleware($middleware);
         return $this;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function prepare(array $arguments): RouteInterface
     {
         $this->arguments = array_replace($this->savedArguments, $arguments);
         return $this;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function setArgument(string $name, string $value, bool $includeInSavedArguments = true): RouteInterface
     {
         if ($includeInSavedArguments) {
@@ -309,9 +267,6 @@ class Route implements RouteInterface, RequestHandlerInterface
         return $this;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function run(ServerRequestInterface $request): ResponseInterface
     {
         if (!$this->groupMiddlewareAppended) {
@@ -321,9 +276,6 @@ class Route implements RouteInterface, RequestHandlerInterface
         return $this->middlewareDispatcher->handle($request);
     }
 
-    /**
-     * @return void
-     */
     protected function appendGroupMiddlewareToRoute(): void
     {
         $inner = $this->middlewareDispatcher;
@@ -336,9 +288,6 @@ class Route implements RouteInterface, RequestHandlerInterface
         $this->groupMiddlewareAppended = true;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
         if ($this->callableResolver instanceof AdvancedCallableResolverInterface) {

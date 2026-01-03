@@ -76,40 +76,21 @@ class AppFactory
      */
     public static function createFromContainer(ContainerInterface $container): App
     {
-        $responseFactory = $container->has(ResponseFactoryInterface::class)
-        && (
-            $responseFactoryFromContainer = $container->get(ResponseFactoryInterface::class)
-        ) instanceof ResponseFactoryInterface
-            ? $responseFactoryFromContainer
-            : self::determineResponseFactory();
+        /** @var ResponseFactoryInterface|null $responseFactory */
+        $responseFactory = self::getServiceFromContainer($container, ResponseFactoryInterface::class);
+        $responseFactory = $responseFactory ?? self::determineResponseFactory();
 
-        $callableResolver = $container->has(CallableResolverInterface::class)
-        && (
-            $callableResolverFromContainer = $container->get(CallableResolverInterface::class)
-        ) instanceof CallableResolverInterface
-            ? $callableResolverFromContainer
-            : null;
+        /** @var CallableResolverInterface|null $callableResolver */
+        $callableResolver = self::getServiceFromContainer($container, CallableResolverInterface::class);
 
-        $routeCollector = $container->has(RouteCollectorInterface::class)
-        && (
-            $routeCollectorFromContainer = $container->get(RouteCollectorInterface::class)
-        ) instanceof RouteCollectorInterface
-            ? $routeCollectorFromContainer
-            : null;
+        /** @var RouteCollectorInterface|null $routeCollector */
+        $routeCollector = self::getServiceFromContainer($container, RouteCollectorInterface::class);
 
-        $routeResolver = $container->has(RouteResolverInterface::class)
-        && (
-            $routeResolverFromContainer = $container->get(RouteResolverInterface::class)
-        ) instanceof RouteResolverInterface
-            ? $routeResolverFromContainer
-            : null;
+        /** @var RouteResolverInterface|null $routeResolver */
+        $routeResolver = self::getServiceFromContainer($container, RouteResolverInterface::class);
 
-        $middlewareDispatcher = $container->has(MiddlewareDispatcherInterface::class)
-        && (
-            $middlewareDispatcherFromContainer = $container->get(MiddlewareDispatcherInterface::class)
-        ) instanceof MiddlewareDispatcherInterface
-            ? $middlewareDispatcherFromContainer
-            : null;
+        /** @var MiddlewareDispatcherInterface|null $middlewareDispatcher */
+        $middlewareDispatcher = self::getServiceFromContainer($container, MiddlewareDispatcherInterface::class);
 
         return new App(
             $responseFactory,
@@ -119,6 +100,23 @@ class AppFactory
             $routeResolver,
             $middlewareDispatcher
         );
+    }
+
+    /**
+     * @template T
+     * @param ContainerInterface $container
+     * @param class-string<T> $class
+     * @return T|null
+     */
+    private static function getServiceFromContainer(ContainerInterface $container, string $class)
+    {
+        if ($container->has($class)) {
+            $service = $container->get($class);
+            if ($service instanceof $class) {
+                return $service;
+            }
+        }
+        return null;
     }
 
     /**
